@@ -389,6 +389,11 @@ export function CushionDashboard() {
     const reserve = Number(reserveInput);
     const cd = Number(cooldownSeconds);
 
+    if (reserve > 0 && reserve + reserveUsdc < 10) {
+      setStatusMessage("Minimum USDC safety cushion in Step 2 is 10 USDC.");
+      return;
+    }
+
     if (!liveMode) {
       setSimReserveUsdc(reserve);
       setStatusMessage(
@@ -890,8 +895,17 @@ export function CushionDashboard() {
                     type="button"
                     onClick={() => {
                       const col = Number(collateralInput) || 0;
-                      const safeBorrow = Math.floor(col * ethPriceUsd * 0.66);
-                      setBorrowInput(String(Math.max(1, safeBorrow)));
+                      const safeBorrow = Math.floor(col * ethPriceUsd * 0.62);
+                      const minBorrow = Math.max(10, safeBorrow);
+                      // Ensure collateral clears LendingMarket 75% LTV if ETH input is too small for 10 USDC.
+                      if (ethPriceUsd > 0 && col * ethPriceUsd * 0.72 < minBorrow) {
+                        const minCol = Math.ceil((minBorrow / (ethPriceUsd * 0.62)) * 1000) / 1000;
+                        setCollateralInput(String(minCol));
+                        setStatusMessage(
+                          `Adjusted collateral to ${minCol} ETH so you can safely borrow the ${minBorrow} USDC minimum.`,
+                        );
+                      }
+                      setBorrowInput(String(minBorrow));
                     }}
                     className="rounded border border-(--border) bg-(--elevated) px-2 py-0.5 font-mono text-xs hover:cursor-pointer hover:border-(--brand)"
                   >
@@ -958,7 +972,7 @@ export function CushionDashboard() {
                     2a. USDC Safety Cushion Amount
                   </label>
                   <div className="flex gap-1.5">
-                    {["20", "30", "100"].map((preset) => (
+                    {["10", "20", "30", "100"].map((preset) => (
                       <button
                         key={preset}
                         type="button"
