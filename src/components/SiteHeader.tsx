@@ -86,7 +86,7 @@ export function SiteHeader() {
               <button
                 type="button"
                 onClick={() => disconnect()}
-                className="rounded-lg border border-(--border) bg-(--elevated) px-3 py-2 font-mono text-xs font-medium hover:border-(--status-danger)"
+                className="rounded-lg border border-(--border) bg-(--elevated) px-3 py-2 font-mono text-xs font-medium hover:cursor-pointer hover:border-(--status-danger)"
               >
                 {address?.slice(0, 6)}...{address?.slice(-4)}
               </button>
@@ -98,7 +98,7 @@ export function SiteHeader() {
                 const injectedConnector = connectors[0];
                 if (injectedConnector) connect({ connector: injectedConnector });
               }}
-              className="rounded-lg bg-(--brand) px-4 py-2 text-sm font-semibold text-(--brand-contrast)"
+              className="rounded-lg bg-(--brand) px-4 py-2 text-sm font-semibold text-(--brand-contrast) hover:cursor-pointer"
             >
               Connect Wallet
             </button>

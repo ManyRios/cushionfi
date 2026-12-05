@@ -52,7 +52,7 @@ bun run dev
 ## Deployed Testnet Addresses
 
 - `BufferReactive` (Reactive Lasna `5318007`): `0x9B2022453044e51270cb886757cA0b6B99cd3Ba2`
-- `PriceOracleAdapter` (Base Sepolia `84532`): `0x0407863bDB378A4761cF4DBf6ff47ddb2DB14cC6`
-- `YieldVault` (Base Sepolia `84532`): `0x12961793eC447Fe7eAC332AF130998dE1788a0cD`
-- `LendingMarket` (Base Sepolia `84532`): `0x5dC23d15AF5fc6BE0d4b982f8610b2fdAcE43870`
-- `BufferVault` (Base Sepolia `84532`): `0xA1921De62C6B6578f831Fa13cc32e42714211b29`
+- `PriceOracleAdapter` (Base Sepolia `84532`): `0x55DE092c92082f1bD8CcA68bd3351F19b60888F5`
+- `YieldVault` (Base Sepolia `84532`): `0x69c3296bAe836B69428255b739aF44A3dd330826`
+- `LendingMarket` (Base Sepolia `84532`): `0xfB73253584BcF2393519bE16b55D47D7151E276f`
+- `BufferVault` (Base Sepolia `84532`): `0x8aBb16992e1bbccb3dE9fCF3955c473668c65cEa`

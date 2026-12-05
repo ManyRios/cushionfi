@@ -601,7 +601,7 @@ export function CushionDashboard() {
                     switchChain({ chainId: baseSepolia.id });
                   }
                 }}
-                className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors"
+                className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors hover:cursor-pointer disabled:hover:cursor-not-allowed"
                 style={{
                   borderColor:
                     networkGroup === "testnet" ? "var(--brand)" : "var(--border)",
@@ -623,7 +623,7 @@ export function CushionDashboard() {
                     switchChain({ chainId: base.id });
                   }
                 }}
-                className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors"
+                className="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors hover:cursor-pointer disabled:hover:cursor-not-allowed"
                 style={{
                   borderColor:
                     networkGroup === "mainnet" ? "var(--brand)" : "var(--border)",
@@ -645,7 +645,7 @@ export function CushionDashboard() {
                     type="button"
                     disabled={!isConnected || isSwitchingNetwork}
                     onClick={() => switchChain({ chainId: baseSepolia.id })}
-                    className="rounded-lg border border-(--border) bg-(--elevated) px-3 py-1.5 text-xs font-medium disabled:opacity-50"
+                    className="rounded-lg border border-(--border) bg-(--elevated) px-3 py-1.5 text-xs font-medium hover:cursor-pointer disabled:opacity-50 disabled:hover:cursor-not-allowed"
                   >
                     {chainId === baseSepolia.id ? "Active: Base Sepolia" : "Switch to Base Sepolia"}
                   </button>
@@ -653,7 +653,7 @@ export function CushionDashboard() {
                     type="button"
                     disabled={!isConnected || isSwitchingNetwork}
                     onClick={() => switchChain({ chainId: reactiveLasna.id })}
-                    className="rounded-lg border border-(--border) bg-(--elevated) px-3 py-1.5 text-xs font-medium disabled:opacity-50"
+                    className="rounded-lg border border-(--border) bg-(--elevated) px-3 py-1.5 text-xs font-medium hover:cursor-pointer disabled:opacity-50 disabled:hover:cursor-not-allowed"
                   >
                     {chainId === reactiveLasna.id ? "Active: Reactive Lasna" : "Switch to Reactive Lasna"}
                   </button>
@@ -664,7 +664,7 @@ export function CushionDashboard() {
                     type="button"
                     disabled={!isConnected || isSwitchingNetwork}
                     onClick={() => switchChain({ chainId: base.id })}
-                    className="rounded-lg border border-(--border) bg-(--elevated) px-3 py-1.5 text-xs font-medium disabled:opacity-50"
+                    className="rounded-lg border border-(--border) bg-(--elevated) px-3 py-1.5 text-xs font-medium hover:cursor-pointer disabled:opacity-50 disabled:hover:cursor-not-allowed"
                   >
                     {chainId === base.id ? "Active: Base Mainnet" : "Switch to Base Mainnet"}
                   </button>
@@ -672,7 +672,7 @@ export function CushionDashboard() {
                     type="button"
                     disabled={!isConnected || isSwitchingNetwork}
                     onClick={() => switchChain({ chainId: reactiveMainnet.id })}
-                    className="rounded-lg border border-(--border) bg-(--elevated) px-3 py-1.5 text-xs font-medium disabled:opacity-50"
+                    className="rounded-lg border border-(--border) bg-(--elevated) px-3 py-1.5 text-xs font-medium hover:cursor-pointer disabled:opacity-50 disabled:hover:cursor-not-allowed"
                   >
                     {chainId === reactiveMainnet.id ? "Active: Reactive Mainnet" : "Switch to Reactive Mainnet"}
                   </button>
@@ -691,7 +691,7 @@ export function CushionDashboard() {
                       });
                     }
                   }}
-                  className="rounded-lg bg-(--brand) px-3.5 py-1.5 text-xs font-semibold text-(--brand-contrast)"
+                  className="rounded-lg bg-(--brand) px-3.5 py-1.5 text-xs font-semibold text-(--brand-contrast) hover:cursor-pointer"
                 >
                   Connect on {networkGroup === "mainnet" ? "Base Mainnet" : "Base Sepolia"}
                 </button>
@@ -860,7 +860,7 @@ export function CushionDashboard() {
                         key={preset}
                         type="button"
                         onClick={() => setCollateralInput(preset)}
-                        className="rounded border border-(--border) bg-(--elevated) px-2 py-0.5 font-mono text-xs hover:border-(--brand)"
+                        className="rounded border border-(--border) bg-(--elevated) px-2 py-0.5 font-mono text-xs hover:cursor-pointer hover:border-(--brand)"
                       >
                         {preset} ETH
                       </button>
@@ -893,7 +893,7 @@ export function CushionDashboard() {
                       const safeBorrow = Math.floor(col * ethPriceUsd * 0.66);
                       setBorrowInput(String(Math.max(1, safeBorrow)));
                     }}
-                    className="rounded border border-(--border) bg-(--elevated) px-2 py-0.5 font-mono text-xs hover:border-(--brand)"
+                    className="rounded border border-(--border) bg-(--elevated) px-2 py-0.5 font-mono text-xs hover:cursor-pointer hover:border-(--brand)"
                   >
                     Suggest Safe Amount
                   </button>
@@ -917,14 +917,14 @@ export function CushionDashboard() {
                   type="button"
                   disabled={isTxPending || (liveMode && !isConnected)}
                   onClick={handleWrapEth}
-                  className="rounded-xl border border-(--border) bg-(--elevated) px-4 py-2.5 text-sm font-medium hover:border-(--brand) disabled:opacity-50"
+                  className="rounded-xl border border-(--border) bg-(--elevated) px-4 py-2.5 text-sm font-medium hover:cursor-pointer hover:border-(--brand) disabled:opacity-50 disabled:hover:cursor-not-allowed"
                 >
                   First: Wrap ETH
                 </button>
                 <button
                   type="submit"
                   disabled={isTxPending || (liveMode && !isConnected)}
-                  className="flex-1 rounded-xl bg-(--brand) px-4 py-2.5 text-sm font-semibold text-(--brand-contrast) disabled:opacity-50"
+                  className="flex-1 rounded-xl bg-(--brand) px-4 py-2.5 text-sm font-semibold text-(--brand-contrast) hover:cursor-pointer disabled:opacity-50 disabled:hover:cursor-not-allowed"
                 >
                   {liveMode ? "Second: Lock ETH & Borrow USDC" : "Update Sandbox Loan"}
                 </button>
@@ -963,7 +963,7 @@ export function CushionDashboard() {
                         key={preset}
                         type="button"
                         onClick={() => setReserveInput(preset)}
-                        className="rounded border border-(--border) bg-(--elevated) px-2 py-0.5 font-mono text-xs hover:border-(--brand)"
+                        className="rounded border border-(--border) bg-(--elevated) px-2 py-0.5 font-mono text-xs hover:cursor-pointer hover:border-(--brand)"
                       >
                         ${preset}
                       </button>
@@ -1018,7 +1018,7 @@ export function CushionDashboard() {
                 <button
                   type="button"
                   onClick={() => setShowAdvanced((v) => !v)}
-                  className="text-xs font-medium underline text-(--muted) hover:text-foreground"
+                  className="text-xs font-medium underline text-(--muted) hover:cursor-pointer hover:text-foreground"
                 >
                   {showAdvanced ? "Hide advanced settings" : "Advanced settings (Target HF, Gas, Cooldown)"}
                 </button>
@@ -1078,7 +1078,7 @@ export function CushionDashboard() {
               <button
                 type="submit"
                 disabled={isTxPending || (liveMode && !isConnected)}
-                className="w-full rounded-xl bg-(--brand) px-4 py-3 text-sm font-semibold text-(--brand-contrast) disabled:opacity-50"
+                className="w-full rounded-xl bg-(--brand) px-4 py-3 text-sm font-semibold text-(--brand-contrast) hover:cursor-pointer disabled:opacity-50 disabled:hover:cursor-not-allowed"
               >
                 {liveMode ? "Turn On Auto-Protection" : "Activate Sandbox Protection"}
               </button>
@@ -1103,7 +1103,7 @@ export function CushionDashboard() {
                 type="button"
                 disabled={isTxPending || (liveMode && !isConnected)}
                 onClick={() => handlePriceDrop(1100)}
-                className="rounded-xl border border-(--status-danger) bg-(--elevated) px-4 py-2.5 text-xs font-semibold text-(--status-danger) disabled:opacity-50"
+                className="rounded-xl border border-(--status-danger) bg-(--elevated) px-4 py-2.5 text-xs font-semibold text-(--status-danger) hover:cursor-pointer disabled:opacity-50 disabled:hover:cursor-not-allowed"
               >
                 Drop ETH -11%
               </button>
@@ -1111,7 +1111,7 @@ export function CushionDashboard() {
                 type="button"
                 disabled={isTxPending || (liveMode && !isConnected)}
                 onClick={() => handlePriceDrop(2000)}
-                className="rounded-xl bg-(--status-danger) px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50"
+                className="rounded-xl bg-(--status-danger) px-4 py-2.5 text-xs font-semibold text-white hover:cursor-pointer disabled:opacity-50 disabled:hover:cursor-not-allowed"
               >
                 Drop ETH -20%
               </button>
@@ -1119,7 +1119,7 @@ export function CushionDashboard() {
                 type="button"
                 disabled={isTxPending || (liveMode && !isConnected)}
                 onClick={handleResetOrSyncPrice}
-                className="rounded-xl border border-(--border) bg-(--elevated) px-4 py-2.5 text-xs font-medium disabled:opacity-50"
+                className="rounded-xl border border-(--border) bg-(--elevated) px-4 py-2.5 text-xs font-medium hover:cursor-pointer disabled:opacity-50 disabled:hover:cursor-not-allowed"
               >
                 {liveMode ? "Reset to Live ETH Price" : "Reset Demo"}
               </button>

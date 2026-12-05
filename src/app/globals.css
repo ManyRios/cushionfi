@@ -232,3 +232,8 @@ input:focus-visible,
   background: color-mix(in oklab, var(--brand) 14%, transparent);
   color: var(--brand);
 }
+
+button:not(:disabled):hover,
+a[href]:hover {
+  cursor: pointer;
+}
