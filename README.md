@@ -13,6 +13,27 @@ I implemented CushionFi as a yield-bearing collateral protection protocol built 
   - `contracts/src/destination/YieldVault.sol`: ERC-4626 reserve vault (`cfyUSDC`) holding Circle USDC and retaining a 10% spread on distributed yield.
   - `contracts/src/destination/PriceOracleAdapter.sol`: Reads Chainlink ETH/USD (`0x4aDC67696bA383F43DD60A9e78F2C97Fbbfc7cb1`) on Base Sepolia and provides controlled stress-drop simulation for testnet demos.
 
+## Revenue Model & Mainnet Path
+
+I designed CushionFi so revenue is captured automatically on-chain from day one rather than relying on token emissions. Both fee streams route directly to the protocol `treasury` address:
+
+1. **Rescue Fee (0.8% per rescue):** Every time `BufferVault` executes a partial repayment via Reactive Omni (`rescueFeeBps = 80`, hard-capped at `3%`), it transfers `0.8%` of the repaid USDC amount to `treasury`. Borrowers gladly pay this because avoiding a `5%–10%` liquidation penalty and keeping `100%` of their WETH collateral saves them roughly `90%` of what liquidation would cost.
+2. **Yield Spread (10% on idle reserves):** While markets are calm and no rescue is needed, `YieldVault` (`cfyUSDC`) retains `10%` of distributed ERC-4626 yield (`yieldSpreadBps = 1000`, hard-capped at `30%`) for `treasury`. This creates steady recurring revenue even during sideways markets.
+3. **Prepaid Callback Gas Solvency:** Users pre-fund callback gas (`MIN_GAS_CREDIT_WEI = 0.0005 ether`) when activating protection, and `BufferVault` debits `RESCUE_GAS_DEBIT_WEI = 0.0003 ether` per rescue so gas costs on Base and Reactive never erode protocol fees.
+
+### Illustrative Mainnet Unit Economics
+
+- With `$1,000,000` in USDC reserves earning `6%` APY (`$60,000/year` gross yield), the `10%` yield spread generates `$6,000/year` in passive protocol revenue with zero market crashes.
+- During a volatile month with `$500,000` in cumulative rescue repayments, the `0.8%` rescue fee generates an extra `$4,000` while saving borrowers approximately `$40,000` in liquidation penalties.
+
+### Deploying to Mainnet
+
+Because `BufferVault` interacts with lending protocols through `ILendingAdapter`, I do not need to bootstrap lending liquidity from scratch for mainnet. After the buildathon, I plan to:
+
+1. Implement `AaveV3Adapter` and `MorphoBlueAdapter` using `ILendingAdapter` so users can protect existing live positions on Base Mainnet (`8453`) and Reactive Mainnet (`1597`).
+2. Route `YieldVault` deposits into audited Base Mainnet money markets for native on-chain APY.
+3. Partner with leveraged vaults and DeFi frontends (B2B2C) to embed one-click liquidation protection with a revenue share on rescue fees.
+
 ## Local Verification
 
 ```bash
@@ -20,7 +41,7 @@ I implemented CushionFi as a yield-bearing collateral protection protocol built 
 cd contracts
 forge test -vvv
 
-# Web interface (from project root)
+# Web interface
 cd ..
 bun install
 bun run lint

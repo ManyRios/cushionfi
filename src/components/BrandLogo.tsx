@@ -7,10 +7,8 @@ export function BrandLogo() {
 
   if (!logoMissing) {
     return (
-      // Responsive sizing for 1408x768 logo.jfif across mobile, tablet, and desktop.
-      // eslint-disable-next-line @next/next/no-img-element
       <img
-        src="/logo.jfif"
+        src="/logo.png"
         alt="CushionFi"
         width={1408}
         height={768}
