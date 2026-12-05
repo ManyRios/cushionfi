@@ -11,7 +11,9 @@ import {
   useWatchContractEvent,
   useWriteContract,
 } from "wagmi";
+import { waitForTransactionReceipt } from "wagmi/actions";
 import { base, baseSepolia } from "wagmi/chains";
+import { wagmiConfig } from "@/config/wagmi";
 import {
   BASE_SEPOLIA_TOKENS,
   BUFFER_VAULT_ABI,
@@ -296,6 +298,7 @@ export function CushionDashboard() {
 
     try {
       await ensureBaseSepolia();
+      setStatusMessage("Wrapping ETH to WETH...");
       const tx = await writeContractAsync({
         address: BASE_SEPOLIA_TOKENS.weth,
         abi: WETH_ABI,
@@ -303,7 +306,8 @@ export function CushionDashboard() {
         value: parseEther(collateralInput),
         chainId: baseSepolia.id,
       });
-      setStatusMessage(`Wrapped ${collateralInput} ETH into WETH (${tx.slice(0, 10)}...). Next, click Deposit & Borrow.`);
+      await waitForTransactionReceipt(wagmiConfig, { hash: tx, chainId: baseSepolia.id });
+      setStatusMessage(`Wrapped ${collateralInput} ETH into WETH (${tx.slice(0, 10)}...). Next, click Lock ETH & Borrow USDC.`);
     } catch (err) {
       setStatusMessage(err instanceof Error ? err.message : "ETH wrap failed.");
     }
@@ -335,28 +339,36 @@ export function CushionDashboard() {
       const colWei = parseEther(collateralInput);
       const borrowUnits = parseUnits(borrowInput, 6);
 
-      await writeContractAsync({
+      setStatusMessage("Step 1/3: Approving WETH...");
+      const approveHash = await writeContractAsync({
         address: BASE_SEPOLIA_TOKENS.weth,
         abi: WETH_ABI,
         functionName: "approve",
         args: [DEPLOYED_ADDRESSES.lendingMarket, colWei],
         chainId: baseSepolia.id,
       });
-      await writeContractAsync({
+      await waitForTransactionReceipt(wagmiConfig, { hash: approveHash, chainId: baseSepolia.id });
+
+      setStatusMessage("Step 2/3: Locking WETH collateral...");
+      const depositHash = await writeContractAsync({
         address: DEPLOYED_ADDRESSES.lendingMarket,
         abi: LENDING_MARKET_ABI,
         functionName: "depositCollateral",
         args: [colWei],
         chainId: baseSepolia.id,
       });
+      await waitForTransactionReceipt(wagmiConfig, { hash: depositHash, chainId: baseSepolia.id });
+
       if (borrow > 0) {
-        await writeContractAsync({
+        setStatusMessage("Step 3/3: Borrowing USDC...");
+        const borrowHash = await writeContractAsync({
           address: DEPLOYED_ADDRESSES.lendingMarket,
           abi: LENDING_MARKET_ABI,
           functionName: "borrow",
           args: [borrowUnits],
           chainId: baseSepolia.id,
         });
+        await waitForTransactionReceipt(wagmiConfig, { hash: borrowHash, chainId: baseSepolia.id });
       }
       await refetchPosition();
       setStatusMessage("Step 1 complete: Loan opened on-chain. Now add your USDC safety cushion in Step 2.");
@@ -389,15 +401,18 @@ export function CushionDashboard() {
       await ensureBaseSepolia();
       const reserveUnits = parseUnits(reserveInput, 6);
       if (reserve > 0) {
-        await writeContractAsync({
+        setStatusMessage("Approving USDC reserve...");
+        const approveUsdcHash = await writeContractAsync({
           address: BASE_SEPOLIA_TOKENS.usdc,
           abi: ERC20_ABI,
           functionName: "approve",
           args: [DEPLOYED_ADDRESSES.bufferVault, reserveUnits],
           chainId: baseSepolia.id,
         });
+        await waitForTransactionReceipt(wagmiConfig, { hash: approveUsdcHash, chainId: baseSepolia.id });
       }
 
+      setStatusMessage("Activating BufferVault protection...");
       const tx = await writeContractAsync({
         address: DEPLOYED_ADDRESSES.bufferVault,
         abi: BUFFER_VAULT_ABI,
@@ -406,6 +421,7 @@ export function CushionDashboard() {
         value: parseEther(gasInput || "0"),
         chainId: baseSepolia.id,
       });
+      await waitForTransactionReceipt(wagmiConfig, { hash: tx, chainId: baseSepolia.id });
 
       await refetchReserve();
       setStatusMessage(`Step 2 complete: Protection active (${tx.slice(0, 10)}...). Test a market crash in Step 3.`);
@@ -484,6 +500,7 @@ export function CushionDashboard() {
         args: [BigInt(dropBps)],
         chainId: baseSepolia.id,
       });
+      await waitForTransactionReceipt(wagmiConfig, { hash: tx, chainId: baseSepolia.id });
       setLastPipelineStage(2);
       appendTimeline({
         stage: "1. Price Dropped",
@@ -519,6 +536,7 @@ export function CushionDashboard() {
         functionName: "syncChainlinkPrice",
         chainId: baseSepolia.id,
       });
+      await waitForTransactionReceipt(wagmiConfig, { hash: tx, chainId: baseSepolia.id });
       await refetchPrice();
       await refetchPosition();
       setStatusMessage(`Synced real Chainlink ETH price (${tx.slice(0, 10)}...).`);
