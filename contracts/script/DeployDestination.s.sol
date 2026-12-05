@@ -13,7 +13,7 @@ import { BufferVault } from "../src/destination/BufferVault.sol";
 /// @title DeployDestination
 /// @notice Deploys destination contracts on Base Sepolia wired to real WETH, Circle USDC, and Chainlink.
 contract DeployDestination is ScriptBase {
-    address internal constant BASE_SEPOLIA_CALLBACK_PROXY = 0xa6eA49Ed671B8a4dfCDd34E36b7a75Ac79B8A5a6;
+    address internal constant BASE_SEPOLIA_CALLBACK_PROXY = 0x476F44b11F5C942c58f4c8E3d0300E5710743585;
     address internal constant BASE_SEPOLIA_WETH = 0x4200000000000000000000000000000000000006;
     address internal constant BASE_SEPOLIA_USDC = 0x036CbD53842c5426634e7929541eC2318f3dCF7e;
     address internal constant BASE_SEPOLIA_CHAINLINK_ETH_USD = 0x4aDC67696bA383F43DD60A9e78F2C97Fbbfc7cb1;

@@ -58,7 +58,7 @@ export const BASE_SEPOLIA_TOKENS = {
   weth: "0x4200000000000000000000000000000000000006" as `0x${string}`,
   usdc: "0x036CbD53842c5426634e7929541eC2318f3dCF7e" as `0x${string}`,
   chainlinkEthUsd: "0x4aDC67696bA383F43DD60A9e78F2C97Fbbfc7cb1" as `0x${string}`,
-  callbackProxy: "0xa6eA49Ed671B8a4dfCDd34E36b7a75Ac79B8A5a6" as `0x${string}`,
+  callbackProxy: "0x476F44b11F5C942c58f4c8E3d0300E5710743585" as `0x${string}`,
   reactiveSystem: "0x8888888888888888888888888888888888888888" as `0x${string}`,
 };
 
